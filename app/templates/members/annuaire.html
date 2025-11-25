@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block title %}Annuaire - ASEGUIM{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- En-tête -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="fw-bold mb-3">
+                <i class="bi bi-people-fill text-primary"></i> Annuaire des membres
+            </h1>
+            <p class="text-muted">Trouvez et connectez-vous avec les membres d'ASEGUIM</p>
+        </div>
+    </div>
+
+    <!-- Filtres de recherche -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <form method="GET" action="{{ url_for('members.annuaire') }}">
+                <div class="row g-3">
+                    <!-- Recherche par nom -->
+                    <div class="col-md-3">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white">
+                                <i class="bi bi-search"></i>
+                            </span>
+                            <input type="text" class="form-control" name="search" 
+                                   placeholder="Rechercher..." value="{{ search }}">
+                        </div>
+                    </div>
+
+                    <!-- Filtre par filière -->
+                    <div class="col-md-3">
+                        <select class="form-select" name="filiere">
+                            <option value="">Toutes les filières</option>
+                            {% for filiere in filieres %}
+                            <option value="{{ filiere.id }}" {% if filiere.id == filiere_id %}selected{% endif %}>
+                                {{ filiere.nom }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Filtre par ville -->
+                    <div class="col-md-3">
+                        <select class="form-select" name="ville">
+                            <option value="">Toutes les villes</option>
+                            {% for ville in villes %}
+                            <option value="{{ ville.id }}" {% if ville.id == ville_id %}selected{% endif %}>
+                                {{ ville.nom }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Bouton recherche -->
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-funnel"></i> Filtrer
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Résultats -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <p class="text-muted">
+                <strong>{{ membres.total }}</strong> membre(s) trouvé(s)
+            </p>
+        </div>
+    </div>
+
+    <!-- Liste des membres -->
+    <div class="row g-4">
+        {% for membre in membres.items %}
+        <div class="col-md-6 col-lg-4 animate-fade-in">
+            <div class="card member-card border-0 shadow-sm h-100 hover-lift">
+                <div class="card-body p-4">
+                    <!-- Avatar -->
+                    <div class="text-center mb-3">
+                        <div class="avatar-large mx-auto mb-3">
+                            {{ membre.prenom[0] }}{{ membre.nom[0] }}
+                        </div>
+                        <h5 class="fw-bold mb-1">{{ membre.nom_complet }}</h5>
+                        <p class="text-muted small mb-0">{{ membre.email }}</p>
+                    </div>
+
+                    <!-- Informations -->
+                    <div class="member-info">
+                        {% if membre.filiere %}
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-book text-primary me-2"></i>
+                            <span class="badge" style="background-color: {{ membre.filiere.couleur }};">
+                                {{ membre.filiere.nom }}
+                            </span>
+                        </div>
+                        {% endif %}
+
+                        {% if membre.ville %}
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-geo-alt text-danger me-2"></i>
+                            <span>{{ membre.ville.nom }}</span>
+                        </div>
+                        {% endif %}
+
+                        {% if membre.annee_etude %}
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-calendar3 text-success me-2"></i>
+                            <span>Année {{ membre.annee_etude }}</span>
+                        </div>
+                        {% endif %}
+
+                        {% if membre.telephone %}
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-telephone text-info me-2"></i>
+                            <span>{{ membre.telephone }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Badges -->
+                    <div class="mt-3">
+                        {% if membre.est_membre_bureau %}
+                        <span class="badge bg-warning text-dark">
+                            <i class="bi bi-star-fill"></i> Bureau
+                        </span>
+                        {% endif %}
+                        <span class="badge bg-success">
+                            <i class="bi bi-check-circle"></i> {{ membre.statut }}
+                        </span>
+                    </div>
+
+                    <!-- Action -->
+                    <div class="mt-3">
+                        <a href="{{ url_for('members.profile', user_id=membre.id) }}" 
+                           class="btn btn-outline-primary w-100 hover-scale">
+                            <i class="bi bi-eye"></i> Voir le profil
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if membres.pages > 1 %}
+    <nav class="mt-5">
+        <ul class="pagination justify-content-center">
+            <!-- Précédent -->
+            {% if membres.has_prev %}
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for('members.annuaire', page=membres.prev_num, search=search, filiere=filiere_id, ville=ville_id) }}">
+                    <i class="bi bi-chevron-left"></i> Précédent
+                </a>
+            </li>
+            {% else %}
+            <li class="page-item disabled">
+                <span class="page-link"><i class="bi bi-chevron-left"></i> Précédent</span>
+            </li>
+            {% endif %}
+
+            <!-- Pages -->
+            {% for page_num in membres.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+                {% if page_num %}
+                    {% if page_num == membres.page %}
+                    <li class="page-item active">
+                        <span class="page-link">{{ page_num }}</span>
+                    </li>
+                    {% else %}
+                    <li class="page-item">
+                        <a class="page-link" href="{{ url_for('members.annuaire', page=page_num, search=search, filiere=filiere_id, ville=ville_id) }}">
+                            {{ page_num }}
+                        </a>
+                    </li>
+                    {% endif %}
+                {% else %}
+                    <li class="page-item disabled">
+                        <span class="page-link">...</span>
+                    </li>
+                {% endif %}
+            {% endfor %}
+
+            <!-- Suivant -->
+            {% if membres.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for('members.annuaire', page=membres.next_num, search=search, filiere=filiere_id, ville=ville_id) }}">
+                    Suivant <i class="bi bi-chevron-right"></i>
+                </a>
+            </li>
+            {% else %}
+            <li class="page-item disabled">
+                <span class="page-link">Suivant <i class="bi bi-chevron-right"></i></span>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

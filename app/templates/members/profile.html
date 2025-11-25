@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block title %}{{ user.nom_complet }} - ASEGUIM{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- En-tête profil -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-5">
+                    <div class="row align-items-center">
+                        <div class="col-md-3 text-center mb-3 mb-md-0">
+                            <div class="avatar-large mx-auto" style="width: 120px; height: 120px; font-size: 3rem;">
+                                {{ user.prenom[0] }}{{ user.nom[0] }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h2 class="fw-bold mb-2">{{ user.nom_complet }}</h2>
+                            <p class="text-muted mb-2">
+                                <i class="bi bi-envelope"></i> {{ user.email }}
+                            </p>
+                            {% if user.telephone %}
+                            <p class="text-muted mb-2">
+                                <i class="bi bi-telephone"></i> {{ user.telephone }}
+                            </p>
+                            {% endif %}
+                            <div class="mt-3">
+                                <span class="badge bg-{{ 'success' if user.statut == 'actif' else 'secondary' }}">
+                                    {{ user.statut }}
+                                </span>
+                                {% if user.est_membre_bureau %}
+                                <span class="badge bg-warning text-dark">
+                                    <i class="bi bi-star-fill"></i> Membre du bureau
+                                </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-end">
+                            {% if current_user.id == user.id %}
+                            <a href="{{ url_for('members.edit_profile') }}" class="btn btn-primary">
+                                <i class="bi bi-pencil"></i> Modifier
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Informations personnelles -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-person"></i> Informations personnelles
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    {% if user.filiere %}
+                    <div class="mb-3">
+                        <strong><i class="bi bi-book text-primary me-2"></i>Filière :</strong>
+                        <span class="badge" style="background-color: {{ user.filiere.couleur }};">
+                            {{ user.filiere.nom }}
+                        </span>
+                    </div>
+                    {% endif %}
+                    
+                    {% if user.ville %}
+                    <div class="mb-3">
+                        <strong><i class="bi bi-geo-alt text-danger me-2"></i>Ville :</strong>
+                        {{ user.ville.nom }}
+                    </div>
+                    {% endif %}
+                    
+                    {% if user.annee_etude %}
+                    <div class="mb-3">
+                        <strong><i class="bi bi-calendar3 text-success me-2"></i>Année d'étude :</strong>
+                        Année {{ user.annee_etude }}
+                    </div>
+                    {% endif %}
+                    
+                    {% if user.etablissement %}
+                    <div class="mb-3">
+                        <strong><i class="bi bi-building text-info me-2"></i>Établissement :</strong>
+                        {{ user.etablissement }}
+                    </div>
+                    {% endif %}
+                    
+                    <div class="mb-0">
+                        <strong><i class="bi bi-calendar-check text-warning me-2"></i>Membre depuis :</strong>
+                        {{ user.date_inscription.strftime('%d/%m/%Y') }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Poste actuel -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-briefcase"></i> Poste et responsabilités
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    {% if user.poste_actuel %}
+                    <div class="alert alert-warning">
+                        <h6 class="fw-bold mb-2">
+                            <i class="bi bi-star-fill"></i> {{ user.poste_actuel.poste.titre }}
+                        </h6>
+                        <p class="mb-1 small">
+                            <strong>Bureau :</strong> {{ user.poste_actuel.bureau.nom }}
+                        </p>
+                        <p class="mb-0 small">
+                            <strong>Depuis :</strong> {{ user.poste_actuel.date_debut.strftime('%d/%m/%Y') }}
+                        </p>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4 text-muted">
+                        <i class="bi bi-person display-4 mb-3"></i>
+                        <p>Membre étudiant</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Activités et cotisations -->
+    <div class="row g-4 mt-1">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-calendar-event"></i> Participations
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if participations %}
+                    <ul class="list-group list-group-flush">
+                        {% for participation in participations %}
+                        <li class="list-group-item px-0">
+                            <strong>{{ participation.activite.titre }}</strong><br>
+                            <small class="text-muted">
+                                {{ participation.activite.date_debut.strftime('%d/%m/%Y') }}
+                            </small>
+                            <span class="badge bg-{{ 'success' if participation.statut == 'confirme' else 'warning' }}">
+                                {{ participation.statut }}
+                            </span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p class="text-muted text-center py-3">Aucune participation enregistrée</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-cash-coin"></i> Cotisations
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if cotisations %}
+                    <ul class="list-group list-group-flush">
+                        {% for cotisation in cotisations %}
+                        <li class="list-group-item px-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>{{ cotisation.type_cotisation.nom }}</strong><br>
+                                    <small class="text-muted">
+                                        {{ cotisation.date_paiement.strftime('%d/%m/%Y') }}
+                                    </small>
+                                </div>
+                                <div class="text-end">
+                                    <div class="fw-bold text-success">{{ cotisation.montant_paye }} MAD</div>
+                                    <span class="badge bg-{{ 'success' if cotisation.statut == 'valide' else 'warning' }}">
+                                        {{ cotisation.statut }}
+                                    </span>
+                                </div>
+                            </div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p class="text-muted text-center py-3">Aucune cotisation enregistrée</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

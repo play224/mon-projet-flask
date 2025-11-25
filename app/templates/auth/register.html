@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Inscription - ASEGUIM{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-5">
+                    <div class="text-center mb-5 animate-fade-in">
+                        <div class="mb-3">
+                            <i class="bi bi-person-plus-fill display-3 text-primary"></i>
+                        </div>
+                        <h2 class="fw-bold mb-2">Rejoignez ASEGUIM</h2>
+                        <p class="text-muted">Créez votre compte en quelques minutes</p>
+                    </div>
+
+                    <form method="POST" action="{{ url_for('auth.register') }}" class="animate-slide-up">
+                        <div class="row g-3">
+                            <!-- Prénom -->
+                            <div class="col-md-6">
+                                <label for="prenom" class="form-label fw-semibold">
+                                    <i class="bi bi-person text-primary"></i> Prénom *
+                                </label>
+                                <input type="text" class="form-control form-control-lg" id="prenom" name="prenom" 
+                                       placeholder="Jean" required>
+                            </div>
+
+                            <!-- Nom -->
+                            <div class="col-md-6">
+                                <label for="nom" class="form-label fw-semibold">
+                                    <i class="bi bi-person text-primary"></i> Nom *
+                                </label>
+                                <input type="text" class="form-control form-control-lg" id="nom" name="nom" 
+                                       placeholder="Dupont" required>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-12">
+                                <label for="email" class="form-label fw-semibold">
+                                    <i class="bi bi-envelope text-primary"></i> Email *
+                                </label>
+                                <input type="email" class="form-control form-control-lg" id="email" name="email" 
+                                       placeholder="jean.dupont@example.com" required>
+                                <small class="text-muted">Utilisez votre email personnel ou académique</small>
+                            </div>
+
+                            <!-- Téléphone -->
+                            <div class="col-12">
+                                <label for="telephone" class="form-label fw-semibold">
+                                    <i class="bi bi-telephone text-primary"></i> Téléphone
+                                </label>
+                                <input type="tel" class="form-control form-control-lg" id="telephone" name="telephone" 
+                                       placeholder="+212 6XX XXX XXX">
+                            </div>
+
+                            <!-- Mot de passe -->
+                            <div class="col-md-6">
+                                <label for="password" class="form-label fw-semibold">
+                                    <i class="bi bi-lock text-primary"></i> Mot de passe *
+                                </label>
+                                <input type="password" class="form-control form-control-lg" id="password" name="password" 
+                                       placeholder="••••••••" required minlength="6">
+                                <small class="text-muted">Au moins 6 caractères</small>
+                            </div>
+
+                            <!-- Confirmation mot de passe -->
+                            <div class="col-md-6">
+                                <label for="password2" class="form-label fw-semibold">
+                                    <i class="bi bi-lock-fill text-primary"></i> Confirmer *
+                                </label>
+                                <input type="password" class="form-control form-control-lg" id="password2" name="password2" 
+                                       placeholder="••••••••" required>
+                            </div>
+
+                            <!-- Conditions -->
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        J'accepte les <a href="#" class="text-decoration-none">conditions d'utilisation</a> et 
+                                        la <a href="#" class="text-decoration-none">politique de confidentialité</a>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Bouton d'inscription -->
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg w-100 hover-scale">
+                                    <i class="bi bi-rocket-takeoff"></i> Créer mon compte
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <div class="text-center">
+                        <p class="text-muted mb-0">
+                            Déjà membre ? 
+                            <a href="{{ url_for('auth.login') }}" class="text-decoration-none fw-semibold">
+                                Se connecter <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

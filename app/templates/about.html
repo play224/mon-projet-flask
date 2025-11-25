@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}À propos - ASEGUIM{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-gradient-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 fw-bold mb-4">À propos d'ASEGUIM</h1>
+                <p class="lead">
+                    Association des Étudiants Guinéens au Maroc
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Qui sommes-nous -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="fw-bold mb-4 text-center">
+                    <i class="bi bi-people-fill text-primary"></i> Qui sommes-nous ?
+                </h2>
+                <p class="lead text-muted text-center mb-5">
+                    ASEGUIM est une association estudiantine qui regroupe les étudiants guinéens 
+                    poursuivant leurs études supérieures au Royaume du Maroc.
+                </p>
+
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-3">
+                            <i class="bi bi-bullseye text-warning"></i> Notre Mission
+                        </h4>
+                        <p>
+                            Créer un cadre d'entraide, de solidarité et d'excellence académique 
+                            pour tous les étudiants guinéens au Maroc. Nous œuvrons pour :
+                        </p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                Faciliter l'intégration des nouveaux étudiants
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                Promouvoir l'excellence académique
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                Organiser des activités culturelles et sociales
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                Créer un réseau professionnel solide
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                Maintenir le lien avec la Guinée
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-3">
+                            <i class="bi bi-eye text-info"></i> Notre Vision
+                        </h4>
+                        <p>
+                            Être la référence de l'excellence académique et de la solidarité 
+                            parmi les étudiants guinéens à l'étranger. Nous aspirons à former 
+                            des leaders compétents et engagés pour le développement de la Guinée.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-3">
+                            <i class="bi bi-award text-warning"></i> Nos Valeurs
+                        </h4>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-start">
+                                    <i class="bi bi-star-fill text-warning me-3 fs-4"></i>
+                                    <div>
+                                        <h6 class="fw-bold">Excellence</h6>
+                                        <p class="small text-muted mb-0">
+                                            Viser la réussite académique et professionnelle
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-start">
+                                    <i class="bi bi-heart-fill text-danger me-3 fs-4"></i>
+                                    <div>
+                                        <h6 class="fw-bold">Solidarité</h6>
+                                        <p class="small text-muted mb-0">
+                                            S'entraider et soutenir nos membres
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-start">
+                                    <i class="bi bi-people-fill text-primary me-3 fs-4"></i>
+                                    <div>
+                                        <h6 class="fw-bold">Fraternité</h6>
+                                        <p class="small text-muted mb-0">
+                                            Cultiver l'esprit de famille
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-start">
+                                    <i class="bi bi-lightbulb-fill text-success me-3 fs-4"></i>
+                                    <div>
+                                        <h6 class="fw-bold">Innovation</h6>
+                                        <p class="small text-muted mb-0">
+                                            Proposer des solutions créatives
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistiques -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-5">ASEGUIM en chiffres</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-people display-3 text-primary mb-3"></i>
+                        <h2 class="fw-bold text-primary">{{ stats.total_membres if stats else '100+' }}</h2>
+                        <p class="text-muted mb-0">Membres actifs</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-geo-alt display-3 text-success mb-3"></i>
+                        <h2 class="fw-bold text-success">13</h2>
+                        <p class="text-muted mb-0">Villes représentées</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-book display-3 text-warning mb-3"></i>
+                        <h2 class="fw-bold text-warning">8</h2>
+                        <p class="text-muted mb-0">Filières couvertes</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-calendar-event display-3 text-info mb-3"></i>
+                        <h2 class="fw-bold text-info">20+</h2>
+                        <p class="text-muted mb-0">Événements par an</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Appel à l'action -->
+<section class="py-5 bg-gradient-primary text-white">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-4">Rejoignez-nous !</h2>
+        <p class="lead mb-4">
+            Faites partie de la grande famille ASEGUIM et profitez de tous les avantages
+        </p>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-warning btn-lg px-5 rounded-pill shadow-lg hover-scale">
+            <i class="bi bi-person-plus"></i> S'inscrire maintenant
+        </a>
+    </div>
+</section>
+{% endblock %}

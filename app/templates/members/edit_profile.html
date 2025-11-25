@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Modifier mon profil - ASEGUIM{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-5">
+                    <h2 class="text-center fw-bold mb-4">
+                        <i class="bi bi-person-gear text-primary"></i> Modifier mon profil
+                    </h2>
+
+                    {# Affichage des messages Flash (succès/erreur) #}
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="alert alert-{{ category }}" role="alert">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+
+                    <form method="POST" action="{{ url_for('members.edit_profile') }}">
+                        {# Le champ CSRF (si vous utilisez Flask-WTF) doit être inclus ici, par exemple : {{ form.csrf_token }} #}
+
+                        <div class="row g-3">
+                            {# Section Informations Personnelles #}
+                            <div class="col-md-6">
+                                <label for="prenom" class="form-label fw-semibold">Prénom</label>
+                                <input type="text" class="form-control" id="prenom" name="prenom" value="{{ current_user.prenom or '' }}" required aria-label="Prénom">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="nom" class="form-label fw-semibold">Nom</label>
+                                <input type="text" class="form-control" id="nom" name="nom" value="{{ current_user.nom or '' }}" required aria-label="Nom">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="telephone" class="form-label fw-semibold">Téléphone</label>
+                                <input type="tel" class="form-control" id="telephone" name="telephone" value="{{ current_user.telephone or '' }}" aria-label="Téléphone">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="genre" class="form-label fw-semibold">Genre</label>
+                                <select class="form-select" id="genre" name="genre" aria-label="Genre">
+                                    <option value="">Choisir...</option>
+                                    <option value="Homme" {% if current_user.genre == 'Homme' %}selected{% endif %}>Homme</option>
+                                    <option value="Femme" {% if current_user.genre == 'Femme' %}selected{% endif %}>Femme</option>
+                                </select>
+                            </div>
+                            
+                            {# Section Informations Académiques/Localisation #}
+
+                            <div class="col-md-6">
+                                <label for="filiere_id" class="form-label fw-semibold">Filière</label>
+                                <select class="form-select" id="filiere_id" name="filiere_id" aria-label="Filière">
+                                    <option value="">Choisir...</option>
+                                    {% for filiere in filieres %}
+                                    <option value="{{ filiere.id }}" {% if current_user.filiere_id == filiere.id %}selected{% endif %}>
+                                        {{ filiere.nom }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="ville_id" class="form-label fw-semibold">Ville</label>
+                                <select class="form-select" id="ville_id" name="ville_id" aria-label="Ville">
+                                    <option value="">Choisir...</option>
+                                    {% for ville in villes %}
+                                    <option value="{{ ville.id }}" {% if current_user.ville_id == ville.id %}selected{% endif %}>
+                                        {{ ville.nom }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="annee_etude" class="form-label fw-semibold">Année d'étude</label>
+                                <input type="number" class="form-control" id="annee_etude" name="annee_etude" value="{{ current_user.annee_etude or '' }}" min="1" max="10" aria-label="Année d'étude">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="etablissement" class="form-label fw-semibold">Établissement</label>
+                                <input type="text" class="form-control" id="etablissement" name="etablissement" value="{{ current_user.etablissement or '' }}" aria-label="Établissement">
+                            </div>
+
+                            <div class="col-12">
+                                <label for="adresse" class="form-label fw-semibold">Adresse</label>
+                                <textarea class="form-control" id="adresse" name="adresse" rows="3" aria-label="Adresse">{{ current_user.adresse or '' }}</textarea>
+                            </div>
+
+                            {# Bouton de Soumission #}
+                            <div class="col-12 mt-4 text-center">
+                                <button type="submit" class="btn btn-primary btn-lg px-5">
+                                    <i class="bi bi-floppy"></i> Enregistrer les modifications
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <a href="{{ url_for('members.profile') }}" class="btn btn-outline-secondary">
+                            Annuler et revenir au profil
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

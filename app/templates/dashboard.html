@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de bord - ASEGUIM{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- En-tête du Dashboard -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="fw-bold">
+                        <i class="bi bi-speedometer2 text-primary"></i> 
+                        Tableau de bord
+                    </h1>
+                    <p class="text-muted">Bienvenue, {{ current_user.prenom }} {{ current_user.nom }} !</p>
+                </div>
+                <div>
+                    <span class="badge bg-success fs-6">
+                        <i class="bi bi-circle-fill pulse"></i> En ligne
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistiques -->
+    {% if stats %}
+    <div class="row g-4 mb-4">
+        {% for key, value in stats.items() %}
+        <div class="col-md-3">
+            <div class="card stat-card border-0 shadow-sm h-100 hover-lift">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1 text-uppercase small">{{ key.replace('_', ' ') }}</p>
+                            <h3 class="fw-bold mb-0 text-primary">
+                                {% if 'montant' in key or 'cotisation' in key %}
+                                    {{ value }} MAD
+                                {% else %}
+                                    {{ value }}
+                                {% endif %}
+                            </h3>
+                        </div>
+                        <div class="stat-icon-small bg-primary bg-opacity-10">
+                            <i class="bi bi-bar-chart-fill text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Contenu principal -->
+    <div class="row g-4">
+        <!-- Activités récentes -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 py-3">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-calendar-event text-primary"></i> Activités récentes
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if activites %}
+                        <div class="list-group list-group-flush">
+                            {% for activite in activites %}
+                            <div class="list-group-item border-0 px-0 hover-bg-light">
+                                <div class="d-flex align-items-start">
+                                    <div class="activity-icon me-3">
+                                        <i class="bi bi-calendar-check text-primary"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-1 fw-semibold">{{ activite.titre }}</h6>
+                                        <small class="text-muted">
+                                            <i class="bi bi-clock"></i> {{ activite.date_debut.strftime('%d/%m/%Y') }}
+                                        </small>
+                                    </div>
+                                    <span class="badge bg-{{ 'success' if activite.statut == 'termine' else 'primary' }}">
+                                        {{ activite.statut }}
+                                    </span>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5 text-muted">
+                            <i class="bi bi-calendar-x display-4 mb-3"></i>
+                            <p>Aucune activité récente</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Mes cotisations -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 py-3">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-cash-coin text-success"></i> Mes cotisations
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if cotisations %}
+                        <div class="list-group list-group-flush">
+                            {% for cotisation in cotisations %}
+                            <div class="list-group-item border-0 px-0 hover-bg-light">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1 fw-semibold">{{ cotisation.type_cotisation.nom }}</h6>
+                                        <small class="text-muted">
+                                            <i class="bi bi-calendar3"></i> 
+                                            {{ cotisation.date_paiement.strftime('%d/%m/%Y') }}
+                                        </small>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="fw-bold text-success mb-1">{{ cotisation.montant_paye }} MAD</div>
+                                        <span class="badge bg-{{ 'success' if cotisation.statut == 'valide' else 'warning' }}">
+                                            {{ cotisation.statut }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5 text-muted">
+                            <i class="bi bi-wallet2 display-4 mb-3"></i>
+                            <p>Aucune cotisation enregistrée</p>
+                            <a href="{{ url_for('finances.index') }}" class="btn btn-primary btn-sm">
+                                Effectuer une cotisation
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions rapides -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-lightning-fill text-warning"></i> Actions rapides
+                    </h5>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="{{ url_for('members.edit_profile') }}" class="btn btn-outline-primary hover-scale">
+                            <i class="bi bi-person-gear"></i> Modifier mon profil
+                        </a>
+                        <a href="{{ url_for('activities.index') }}" class="btn btn-outline-success hover-scale">
+                            <i class="bi bi-calendar-plus"></i> Voir les activités
+                        </a>
+                        <a href="{{ url_for('meetings.index') }}" class="btn btn-outline-info hover-scale">
+                            <i class="bi bi-camera-video"></i> Mes réunions
+                        </a>
+                        <a href="{{ url_for('gallery.index') }}" class="btn btn-outline-warning hover-scale">
+                            <i class="bi bi-images"></i> Galerie photos
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

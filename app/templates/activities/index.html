@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Activités - ASEGUIM{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="fw-bold mb-3">
+                <i class="bi bi-calendar-event text-info"></i> Activités & Événements
+            </h1>
+            <p class="text-muted">Découvrez et participez à nos événements</p>
+        </div>
+        <div class="col-md-4 text-end">
+            {% if current_user.role in ['admin', 'bec', 'ber'] %}
+            <button class="btn btn-primary" disabled>
+                <i class="bi bi-plus-circle"></i> Créer une activité
+            </button>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Activités à venir -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h3 class="mb-3">
+                <i class="bi bi-calendar-check"></i> Prochainement
+            </h3>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Activité exemple 1 -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 hover-lift">
+                <div class="card-img-top bg-gradient-primary p-4 text-center">
+                    <i class="bi bi-book text-white display-3"></i>
+                </div>
+                <div class="card-body">
+                    <span class="badge bg-primary mb-2">Formation</span>
+                    <h5 class="card-title">Atelier CV & Entretien</h5>
+                    <p class="card-text text-muted">
+                        Préparez-vous pour le marché du travail avec nos experts
+                    </p>
+                    <div class="mb-2">
+                        <i class="bi bi-calendar3 text-primary"></i>
+                        <small>À programmer</small>
+                    </div>
+                    <div class="mb-2">
+                        <i class="bi bi-geo-alt text-danger"></i>
+                        <small>Casablanca</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activité exemple 2 -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 hover-lift">
+                <div class="card-img-top bg-gradient-success p-4 text-center">
+                    <i class="bi bi-people text-white display-3"></i>
+                </div>
+                <div class="card-body">
+                    <span class="badge bg-success mb-2">Social</span>
+                    <h5 class="card-title">Journée Solidarité</h5>
+                    <p class="card-text text-muted">
+                        Action caritative au profit des étudiants dans le besoin
+                    </p>
+                    <div class="mb-2">
+                        <i class="bi bi-calendar3 text-primary"></i>
+                        <small>À programmer</small>
+                    </div>
+                    <div class="mb-2">
+                        <i class="bi bi-geo-alt text-danger"></i>
+                        <small>Plusieurs villes</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activité exemple 3 -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 hover-lift">
+                <div class="card-img-top bg-gradient-warning p-4 text-center">
+                    <i class="bi bi-trophy text-white display-3"></i>
+                </div>
+                <div class="card-body">
+                    <span class="badge bg-warning mb-2">Sport</span>
+                    <h5 class="card-title">Tournoi Inter-Universités</h5>
+                    <p class="card-text text-muted">
+                        Compétition sportive entre étudiants guinéens
+                    </p>
+                    <div class="mb-2">
+                        <i class="bi bi-calendar3 text-primary"></i>
+                        <small>À programmer</small>
+                    </div>
+                    <div class="mb-2">
+                        <i class="bi bi-geo-alt text-danger"></i>
+                        <small>Rabat</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-calendar-x display-1 text-muted mb-3"></i>
+                    <h4 class="text-muted">Calendrier des activités en préparation</h4>
+                    <p class="text-muted">Restez connectés ! De nombreuses activités seront bientôt annoncées</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

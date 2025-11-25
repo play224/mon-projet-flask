@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}{{ bureau.nom }} - ASEGUIM{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- En-tête -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="{{ url_for('members.bureaux') }}">Bureaux</a>
+                    </li>
+                    <li class="breadcrumb-item active">{{ bureau.nom }}</li>
+                </ol>
+            </nav>
+            <h1 class="fw-bold mb-3">
+                <i class="bi bi-building text-primary"></i> {{ bureau.nom }}
+            </h1>
+            {% if bureau.ville %}
+            <p class="text-muted">
+                <i class="bi bi-geo-alt"></i> {{ bureau.ville.nom }}
+            </p>
+            {% endif %}
+        </div>
+        <div class="col-md-4 text-end">
+            <span class="badge bg-{{ 'success' if bureau.actif else 'secondary' }} fs-6">
+                {{ 'Actif' if bureau.actif else 'Inactif' }}
+            </span>
+        </div>
+    </div>
+
+    <!-- Informations du bureau -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-info-circle"></i> Informations de contact
+                    </h5>
+                    <div class="row">
+                        {% if bureau.email %}
+                        <div class="col-md-6 mb-3">
+                            <i class="bi bi-envelope-fill text-primary me-2"></i>
+                            <strong>Email :</strong>
+                            <a href="mailto:{{ bureau.email }}">{{ bureau.email }}</a>
+                        </div>
+                        {% endif %}
+                        
+                        {% if bureau.telephone %}
+                        <div class="col-md-6 mb-3">
+                            <i class="bi bi-telephone-fill text-success me-2"></i>
+                            <strong>Téléphone :</strong>
+                            <a href="tel:{{ bureau.telephone }}">{{ bureau.telephone }}</a>
+                        </div>
+                        {% endif %}
+                        
+                        {% if bureau.adresse %}
+                        <div class="col-md-12 mb-3">
+                            <i class="bi bi-geo-alt-fill text-danger me-2"></i>
+                            <strong>Adresse :</strong>
+                            {{ bureau.adresse }}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Membres du bureau -->
+    <div class="row">
+        <div class="col-12">
+            <h3 class="fw-bold mb-4">
+                <i class="bi bi-people-fill"></i> Membres du bureau
+            </h3>
+        </div>
+    </div>
+
+    {% if membres_bureau %}
+    <div class="row g-4">
+        {% for mb in membres_bureau %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100 hover-lift">
+                <div class="card-body p-4">
+                    <div class="text-center mb-3">
+                        <div class="avatar-large mx-auto mb-3">
+                            {{ mb.membre.prenom[0] }}{{ mb.membre.nom[0] }}
+                        </div>
+                        <h5 class="fw-bold mb-1">{{ mb.membre.nom_complet }}</h5>
+                        <p class="text-primary fw-semibold mb-2">{{ mb.poste.titre }}</p>
+                        <p class="text-muted small mb-0">{{ mb.membre.email }}</p>
+                    </div>
+                    
+                    {% if mb.membre.telephone %}
+                    <div class="text-center mb-2">
+                        <i class="bi bi-telephone text-success"></i>
+                        <small>{{ mb.membre.telephone }}</small>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="text-center">
+                        <span class="badge bg-{{ 'success' if mb.est_actif else 'secondary' }}">
+                            {{ 'Mandat actif' if mb.est_actif else 'Mandat terminé' }}
+                        </span>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <a href="{{ url_for('members.profile', user_id=mb.membre.id) }}" class="btn btn-outline-primary btn-sm w-100">
+                            <i class="bi bi-eye"></i> Voir le profil
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-people display-1 text-muted mb-3"></i>
+                    <h4 class="text-muted">Aucun membre enregistré</h4>
+                    <p class="text-muted">Les membres de ce bureau seront bientôt ajoutés</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

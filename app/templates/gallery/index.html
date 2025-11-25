@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Galerie - ASEGUIM{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="fw-bold mb-3">
+                <i class="bi bi-images text-warning"></i> Galerie Photos & Vidéos
+            </h1>
+            <p class="text-muted">Découvrez nos activités en images</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <button class="btn btn-primary" disabled>
+                <i class="bi bi-plus-circle"></i> Ajouter des médias
+            </button>
+        </div>
+    </div>
+
+    <!-- Albums -->
+    <div class="row g-4">
+        <!-- Album exemple -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 hover-lift">
+                <div class="card-img-top bg-gradient-primary p-5 text-center">
+                    <i class="bi bi-camera text-white display-1"></i>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Rentrée Académique 2024</h5>
+                    <p class="text-muted small">
+                        <i class="bi bi-calendar3"></i> 15 septembre 2024
+                    </p>
+                    <p class="text-muted small">
+                        <i class="bi bi-images"></i> 0 photo(s)
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 hover-lift">
+                <div class="card-img-top bg-gradient-success p-5 text-center">
+                    <i class="bi bi-trophy text-white display-1"></i>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Journée Culturelle</h5>
+                    <p class="text-muted small">
+                        <i class="bi bi-calendar3"></i> 20 octobre 2024
+                    </p>
+                    <p class="text-muted small">
+                        <i class="bi bi-images"></i> 0 photo(s)
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 hover-lift">
+                <div class="card-img-top bg-gradient-warning p-5 text-center">
+                    <i class="bi bi-people text-white display-1"></i>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Assemblée Générale</h5>
+                    <p class="text-muted small">
+                        <i class="bi bi-calendar3"></i> 5 novembre 2024
+                    </p>
+                    <p class="text-muted small">
+                        <i class="bi bi-images"></i> 0 photo(s)
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message vide -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-image display-1 text-muted mb-3"></i>
+                    <h4 class="text-muted">Galerie en construction</h4>
+                    <p class="text-muted">Les photos et vidéos de nos activités seront bientôt disponibles ici</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

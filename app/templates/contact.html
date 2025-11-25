@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block title %}Contact - ASEGUIM{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-gradient-primary text-white py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 fw-bold mb-4">Contactez-nous</h1>
+                <p class="lead">
+                    Nous sommes à votre écoute. N'hésitez pas à nous contacter !
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Info -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Bureau Exécutif Central -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-lg h-100">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <i class="bi bi-building display-1 text-primary"></i>
+                        </div>
+                        <h3 class="text-center fw-bold mb-4">
+                            Bureau Exécutif Central (BEC)
+                        </h3>
+                        
+                        {% if bec %}
+                        <div class="contact-info">
+                            <div class="mb-3">
+                                <i class="bi bi-envelope-fill text-primary me-2"></i>
+                                <strong>Email :</strong>
+                                <a href="mailto:{{ bec.email }}" class="text-decoration-none">
+                                    {{ bec.email }}
+                                </a>
+                            </div>
+                            
+                            {% if bec.telephone %}
+                            <div class="mb-3">
+                                <i class="bi bi-telephone-fill text-success me-2"></i>
+                                <strong>Téléphone :</strong>
+                                <a href="tel:{{ bec.telephone }}" class="text-decoration-none">
+                                    {{ bec.telephone }}
+                                </a>
+                            </div>
+                            {% endif %}
+                            
+                            {% if bec.adresse %}
+                            <div class="mb-3">
+                                <i class="bi bi-geo-alt-fill text-danger me-2"></i>
+                                <strong>Adresse :</strong>
+                                {{ bec.adresse }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% else %}
+                        <div class="text-center">
+                            <p class="text-muted">
+                                <i class="bi bi-envelope"></i> contact@aseguim.org<br>
+                                <i class="bi bi-telephone"></i> +212 XXX XXX XXX
+                            </p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Réseaux sociaux -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-lg h-100">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <i class="bi bi-share display-1 text-info"></i>
+                        </div>
+                        <h3 class="text-center fw-bold mb-4">
+                            Suivez-nous sur les réseaux sociaux
+                        </h3>
+                        
+                        <div class="d-grid gap-3">
+                            <a href="#" class="btn btn-outline-primary btn-lg d-flex align-items-center justify-content-center">
+                                <i class="bi bi-facebook fs-4 me-2"></i>
+                                Facebook
+                            </a>
+                            <a href="#" class="btn btn-outline-info btn-lg d-flex align-items-center justify-content-center">
+                                <i class="bi bi-twitter fs-4 me-2"></i>
+                                Twitter
+                            </a>
+                            <a href="#" class="btn btn-outline-danger btn-lg d-flex align-items-center justify-content-center">
+                                <i class="bi bi-instagram fs-4 me-2"></i>
+                                Instagram
+                            </a>
+                            <a href="#" class="btn btn-outline-success btn-lg d-flex align-items-center justify-content-center">
+                                <i class="bi bi-whatsapp fs-4 me-2"></i>
+                                WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Bureaux Régionaux -->
+{% if bureaux_regionaux %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-5">
+            <i class="bi bi-geo-alt-fill text-danger"></i> Nos Bureaux Régionaux
+        </h2>
+        <div class="row g-4">
+            {% for bureau in bureaux_regionaux %}
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100 hover-lift">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold text-primary mb-3">
+                            <i class="bi bi-pin-map-fill"></i> {{ bureau.ville.nom if bureau.ville else bureau.nom }}
+                        </h5>
+                        
+                        {% if bureau.email %}
+                        <p class="mb-2">
+                            <i class="bi bi-envelope text-primary me-2"></i>
+                            <a href="mailto:{{ bureau.email }}" class="text-decoration-none small">
+                                {{ bureau.email }}
+                            </a>
+                        </p>
+                        {% endif %}
+                        
+                        {% if bureau.telephone %}
+                        <p class="mb-2">
+                            <i class="bi bi-telephone text-success me-2"></i>
+                            <a href="tel:{{ bureau.telephone }}" class="text-decoration-none small">
+                                {{ bureau.telephone }}
+                            </a>
+                        </p>
+                        {% endif %}
+                        
+                        {% if bureau.adresse %}
+                        <p class="mb-0 small text-muted">
+                            <i class="bi bi-geo-alt text-danger me-2"></i>
+                            {{ bureau.adresse }}
+                        </p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Formulaire de contact -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-lg">
+                    <div class="card-body p-5">
+                        <h3 class="text-center fw-bold mb-4">
+                            <i class="bi bi-envelope-fill text-primary"></i> Envoyez-nous un message
+                        </h3>
+                        
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Nom complet</label>
+                                    <input type="text" class="form-control form-control-lg" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Email</label>
+                                    <input type="email" class="form-control form-control-lg" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Sujet</label>
+                                    <input type="text" class="form-control form-control-lg" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Message</label>
+                                    <textarea class="form-control" rows="6" required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary btn-lg w-100" disabled>
+                                        <i class="bi bi-send"></i> Envoyer le message
+                                    </button>
+                                    <p class="text-center text-muted small mt-2">
+                                        <i class="bi bi-info-circle"></i> Fonctionnalité bientôt disponible
+                                    </p>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
